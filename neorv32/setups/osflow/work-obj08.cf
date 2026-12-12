@@ -1,0 +1,16 @@
+v 4
+file . "./board_tops/neorv32_iCEBreaker_BoardTop_Notas.vhd" "211df234f181249477336beb38dcc0c36aae4fc4" "20261211232928.351":
+  entity neorv32_icebreaker_boardtop_notas at 38( 3482) + 0 on 451;
+  architecture neorv32_icebreaker_boardtop_notas_rtl of neorv32_icebreaker_boardtop_notas at 74( 4830) + 0 on 452;
+file . "./board_tops/neorv32_iCEBreaker_BoardTop_NewPeriph.vhd" "9b52eb8934a7e865518d954e932de08cce97880c" "20261204123553.813":
+  entity neorv32_icebreaker_boardtop_newperiph at 38( 3482) + 0 on 97;
+  architecture neorv32_icebreaker_boardtop_newperiph_rtl of neorv32_icebreaker_boardtop_newperiph at 79( 4981) + 0 on 98;
+file . "./board_tops/neorv32_iCEBreaker_BoardTop_Keypad.vhd" "372c5611a3f8db810c7d0bfcd7b827184efd8015" "20261202224820.572":
+  entity neorv32_icebreaker_boardtop_keypad at 38( 3482) + 0 on 77;
+  architecture neorv32_icebreaker_boardtop_keypad_rtl of neorv32_icebreaker_boardtop_keypad at 79( 5069) + 0 on 78;
+file . "../../rtl/processor_templates/neorv32_ProcessorTop_MinimalBoot.vhd" "267df572370fd70839e4ae18de875d03d6b2d7f3" "20261211232928.105":
+  entity neorv32_processortop_minimalboot at 35( 3334) + 0 on 449;
+  architecture neorv32_processortop_minimalboot_rtl of neorv32_processortop_minimalboot at 109( 7650) + 0 on 450;
+file . "./board_tops/neorv32_iCEBreaker_BoardTop_MinimalBoot.vhd" "28650a3d27b823c5cca0e38b434d330bb4043b09" "20261113131729.746":
+  entity neorv32_icebreaker_boardtop_minimalboot at 38( 3482) + 0 on 19;
+  architecture neorv32_icebreaker_boardtop_minimalboot_rtl of neorv32_icebreaker_boardtop_minimalboot at 69( 4606) + 0 on 20;

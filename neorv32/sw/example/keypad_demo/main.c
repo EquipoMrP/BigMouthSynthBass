@@ -1,0 +1,159 @@
+// #################################################################################################
+// # << NEORV32 - Blinking LED Demo Program >>                                                     #
+// # ********************************************************************************************* #
+// # BSD 3-Clause License                                                                          #
+// #                                                                                               #
+// # Copyright (c) 2021, Stephan Nolting. All rights reserved.                                     #
+// #                                                                                               #
+// # Redistribution and use in source and binary forms, with or without modification, are          #
+// # permitted provided that the following conditions are met:                                     #
+// #                                                                                               #
+// # 1. Redistributions of source code must retain the above copyright notice, this list of        #
+// #    conditions and the following disclaimer.                                                   #
+// #                                                                                               #
+// # 2. Redistributions in binary form must reproduce the above copyright notice, this list of     #
+// #    conditions and the following disclaimer in the documentation and/or other materials        #
+// #    provided with the distribution.                                                            #
+// #                                                                                               #
+// # 3. Neither the name of the copyright holder nor the names of its contributors may be used to  #
+// #    endorse or promote products derived from this software without specific prior written      #
+// #    permission.                                                                                #
+// #                                                                                               #
+// # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS   #
+// # OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF               #
+// # MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE    #
+// # COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,     #
+// # EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE #
+// # GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED    #
+// # AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     #
+// # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED  #
+// # OF THE POSSIBILITY OF SUCH DAMAGE.                                                            #
+// # ********************************************************************************************* #
+// # The NEORV32 Processor - https://github.com/stnolting/neorv32              (c) Stephan Nolting #
+// #################################################################################################
+
+
+/**********************************************************************//**
+ * @file blink_led/main.c
+ * @author Stephan Nolting
+ * @brief Simple blinking LED demo program using the lowest 8 bits of the GPIO.output port.
+ **************************************************************************/
+
+#include <neorv32.h>
+#include <stdio.h>
+
+
+/**********************************************************************//**
+ * @name User configuration
+ **************************************************************************/
+/**@{*/
+/** UART BAUD rate */
+#define BAUD_RATE 19200
+/** Use the custom ASM version for blinking the LEDs defined (= uncommented) */
+//#define USE_ASM_VERSION
+/**@}*/
+
+
+/**********************************************************************//**
+ * C function to demo the keyboard
+ **************************************************************************/
+void keypad_demo(void);
+char translateKey(int fil, int col);
+
+
+/**********************************************************************//**
+ * Main function; shows an incrementing 8-bit counter on GPIO.output(7:0).
+ *
+ * @note This program requires the GPIO controller to be synthesized (the UART is optional).
+ *
+ * @return 0 if execution was successful
+ **************************************************************************/
+int main() {
+
+  // init UART (primary UART = UART0; if no id number is specified the primary UART is used) at default baud rate, no parity bits, ho hw flow control
+  neorv32_uart0_setup(BAUD_RATE, PARITY_NONE, FLOW_CONTROL_NONE);
+
+  // check if GPIO unit is implemented at all
+  if (neorv32_gpio_available() == 0) {
+    neorv32_uart0_print("Error! No GPIO unit synthesized!\n");
+    return 1; // nope, no GPIO unit synthesized
+  }
+
+  // capture all exceptions and give debug info via UART
+  // this is not required, but keeps us safe
+  neorv32_rte_setup();
+
+  // say hello
+  neorv32_uart0_print("Keypad demo program\n");
+
+
+  keypad_demo();
+
+  return 0;
+}
+
+
+/**********************************************************************//**
+ * C-version of keypoad demo
+ **************************************************************************/
+#define keypadRows 4
+#define keypadCols 4
+
+#define startKeyIn 3
+#define startKeyOut 5
+
+ void keypad_demo(void) {
+
+  neorv32_gpio_port_set(0); // clear gpio output
+
+  //int state=0;
+  int i=0 ,j = 0;
+  int tecla=0;
+  char buffer[25];
+
+         neorv32_gpio_pin_set(0+startKeyOut);
+         neorv32_gpio_pin_set(1+startKeyOut);
+         neorv32_gpio_pin_set(2+startKeyOut);
+         neorv32_gpio_pin_set(3+startKeyOut);
+
+  while (1) {
+
+
+
+    for(i=0; i<keypadCols; i++){
+         neorv32_gpio_pin_clr(i+startKeyOut);
+      for(j=0; j<keypadRows;j++){
+        if(neorv32_gpio_pin_get(j+startKeyIn)){
+          tecla = translateKey(j,i);
+          sprintf(buffer, "Boton %c presionado\n",tecla);
+          neorv32_uart0_print(buffer);
+        }
+      }
+         neorv32_gpio_pin_set(i+startKeyOut);
+    }
+    
+  }
+}
+
+char translateKey(int fil, int col){
+  int result = fil+col*4;
+  switch (result){
+    case 0: return  '1';
+    case 1: return  '4';
+    case 2: return  '7';
+    case 3: return  'O';
+    case 4: return  '2';
+    case 5: return  '5';
+    case 6: return  '8';
+    case 7: return  'F';
+    case 8: return  '3';
+    case 9: return  '6';
+    case 10: return '9';
+    case 11: return 'E';
+    case 12: return 'A';
+    case 13: return 'B';
+    case 14: return 'C';
+    case 15: return 'D';
+    default: return '-';
+  }
+}
