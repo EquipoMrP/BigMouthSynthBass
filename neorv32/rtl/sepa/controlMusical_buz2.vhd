@@ -4,35 +4,31 @@ use ieee.numeric_std.all;
 -- Library where the processor is located
 library neorv32;
 
-entity controlMusical is    
+entity controlMusical_buz2 is    
     generic (
         F_clk : INTEGER;
         bpm: INTEGER; -- Beats por minuto. Valores no multiplos de 60 tienen error de rpecision.
     
         DATA_WIDTH : integer := 12 ;   --- 512 direcciones de memoria dispobibles, es decir, partituras de hasta 512 notas
-        ADDR_WIDTH : integer := 10;  --- 9 bits por direccion
-
-        NCanciones: integer := 2);
+        ADDR_WIDTH : integer := 10  --- 9 bits por direccion
+        );
     port (
         clk   : in std_logic;
         
         reset : in std_logic;
         enable: in std_logic; ---Invertido
 
-        siguiente: in STD_LOGIC;
-        --- anterior: in STD_LOGIC;
-
         finPartitura: out std_logic;
         pwmNota: out std_logic
     );
 end entity;
 
-architecture controlMusical_rtl of controlMusical is
+architecture controlMusical_buz2_rtl of controlMusical_buz2 is
 
     --------------------------------------------
     -- GESTOR DE CANCIONES --
     --------------------------------------------
-    component bloque_partitura1_buz1 is
+    component bloque_partitura_buz2 is
     generic (
         DATA_WIDTH : integer;   --- 512 direcciones de memoria dispobibles, es decir, partituras de hasta 512 notas
         ADDR_WIDTH : integer); --- 9 bits por direccion
@@ -41,36 +37,6 @@ architecture controlMusical_rtl of controlMusical is
             datai : in  std_logic_vector (DATA_WIDTH-1 downto 0);   -- Dato para inscribir, en caso de que se quiera sobreescribir algo
             we    : in  std_logic;                                  -- Activar escritura
             datao : out std_logic_vector (DATA_WIDTH-1 downto 0));  -- Salida con el dato correspondiente a la posicion de memoria indicada
-    end component;
-
-
-    component bloque_partitura2_buz1 is
-    generic (
-        DATA_WIDTH : integer;   --- 512 direcciones de memoria dispobibles, es decir, partituras de hasta 512 notas
-        ADDR_WIDTH : integer); --- 9 bits por direccion
-    port (clk   : in  std_logic;
-            addri : in  unsigned (ADDR_WIDTH-1 downto 0);           -- Posicion de memoria que se lee
-            datai : in  std_logic_vector (DATA_WIDTH-1 downto 0);   -- Dato para inscribir, en caso de que se quiera sobreescribir algo
-            we    : in  std_logic;                                  -- Activar escritura
-            datao : out std_logic_vector (DATA_WIDTH-1 downto 0));  -- Salida con el dato correspondiente a la posicion de memoria indicada
-    end component;
-
-    component selectorMusica is
-        generic (
-            DATA_WIDTH : integer;    -- Num de bits que contienen los datos
-            NCanciones: integer 
-        );
-        port (
-            clk   : in std_logic;
-
-            siguiente: in STD_LOGIC;
-            --anterior: in STD_LOGIC;
-
-            data_o1: in STD_LOGIC_VECTOR(DATA_WIDTH-1 DOWNTO 0);
-            data_o2: in STD_LOGIC_VECTOR(DATA_WIDTH-1 DOWNTO 0);
-
-            data_o: out STD_LOGIC_VECTOR(DATA_WIDTH-1 DOWNTO 0) 
-        );
     end component;
 
     -----------------------------------
@@ -94,7 +60,7 @@ architecture controlMusical_rtl of controlMusical is
         -- Metronomo
         tickMetronomo: in STD_LOGIC;
         -- Salida
-        fNota: out INTEGER
+        fNota: out unsigned(11 DOWNTO 0)
     );
     
     end component;
@@ -109,7 +75,7 @@ architecture controlMusical_rtl of controlMusical is
           reset :     in std_logic; 
           enable:     in std_logic; -- INVERTED (Enabled only when Enable=0)
 
-          fnota:      in INTEGER;
+          fnota:      in unsigned(11 DOWNTO 0);
           buz_out:    out std_logic
       );
     end component;
@@ -133,15 +99,15 @@ architecture controlMusical_rtl of controlMusical is
 
     ---------------------- FIN COMPONENTS
     signal addri: unsigned (ADDR_WIDTH-1 downto 0);
-    signal datao1, datao2, datao: std_logic_vector (DATA_WIDTH-1 downto 0);
-    signal fNota:  integer;
+    signal datao: std_logic_vector (DATA_WIDTH-1 downto 0);
+    signal fNota:  unsigned(11 DOWNTO 0);
     signal beat: STD_LOGIC;
 
 begin
 
 
     ------------------ GESTOR DE CANCIONES
-    partitura1: entity neorv32.bloque_partitura1_buz1
+    partitura: entity neorv32.bloque_partitura_buz2
      generic map(
         DATA_WIDTH => DATA_WIDTH,
         ADDR_WIDTH => ADDR_WIDTH
@@ -151,38 +117,8 @@ begin
         addri => addri,
         datai => (others=>'0'), -- No escribimos
         we => '0',
-        datao => datao1
+        datao => datao
     );
-
-    partitura2: entity neorv32.bloque_partitura2_buz1
-     generic map(
-        DATA_WIDTH => DATA_WIDTH,
-        ADDR_WIDTH => ADDR_WIDTH
-    )
-     port map(
-        clk => clk,
-        addri => addri,
-        datai => (others=>'0'), -- No escribimos
-        we => '0',
-        datao => datao2
-    );
-
-    selectorMusica_inst: entity neorv32.selectorMusica
-     generic map(
-        DATA_WIDTH => DATA_WIDTH,
-        NCanciones => NCanciones
-    )
-     port map(
-        clk => clk,
-        siguiente => siguiente,
-        data_o1 => datao1,
-        data_o2 => datao2,
-        data_o => datao
-    );
-
-
-
-
 
 
     interprete: entity neorv32.leerPartitura

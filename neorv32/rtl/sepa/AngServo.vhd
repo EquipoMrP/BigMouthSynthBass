@@ -10,8 +10,8 @@ entity AngServo is
     port (
         clk   :     in std_logic;
 
-        reset :     in std_logic; 
-        enable:     in std_logic; -- INVERTED (Enabled only when Enable=0)
+        reset :     in std_logic; -- INVERTED (Reset only when Reset=0)
+        enable:     in std_logic; 
 
         ang: in unsigned(7 downto 0);
         servo_pwm:    out std_logic
@@ -24,39 +24,39 @@ architecture rtl of AngServo is
 
     signal cont_p, cont: unsigned(17 downto 0); -- Contador del paso del tiempo
 
-    signal ciclos_pulso : unsigned(17 downto 0); -- Numero de ciclos para un ángulo en concreto
+    signal ciclos_pulso, ciclos_pulso_p : unsigned(17 downto 0); -- Numero de ciclos para un ángulo en concreto
+    signal servo_pwm_p: STD_LOGIC;
 
+    constant fPwm : unsigned(17 DOWNTO 0) := to_unsigned(F_clk/50,18);
+    
 begin
 
     --- MAQUINA COMBINACIONAL
-    comb: process(cont, ang, reset, enable)
+    comb: process(cont, ang,ciclos_pulso,servo_pwm)
         variable ciclos_calc : unsigned(17 downto 0);
     begin
 
         -- AUMENTO o RESETEO del contador
-        if reset = '1' or enable = '1' then
-            cont_p <= (others => '0');
-        elsif cont = to_unsigned(F_clk/50 - 1, cont'length) then -- La condición compara cuando se alcanza _______
+        if cont = fPwm then -- La condición compara cuando se alcanza fPwm/50
             cont_p <= (others => '0');
         else
             cont_p <= cont + 1;
         end if;
 
         -- CÁLCULO del ángulo
-        if ang > to_unsigned(180, ang'length) then   -- saturación
+        if ang > 180 then   -- saturación
             ciclos_calc := to_unsigned(28800, ciclos_calc'length);
         else                                        -- calculo a partir del mínimo (12000)
-            ciclos_calc := to_unsigned(7200 + (to_integer(ang) * 21600) / 180,ciclos_calc'length);
+            -- Nota, se deberia realizar un cambio de unidades de ang*21600/180, pero por reducir consumo se simplifica directamente a ang*120, o ang*128 - ang*8, mucho mas manejables como sifht_left 7 y 3 respectivamente
+            ciclos_calc := to_unsigned(7200,ciclos_calc'length) + (SHIFT_LEFT(resize(ang,ciclos_calc'length), 7) - SHIFT_LEFT(resize(ang,ciclos_calc'length), 3));
         end if;
-        ciclos_pulso <= ciclos_calc;
+        ciclos_pulso_p <= ciclos_calc;
 
         -- SALIDA PWM
-        if reset = '1' or enable = '1' then
-            servo_pwm <= '0';
-        elsif cont < ciclos_calc then
-            servo_pwm <= '1';
+        if cont < ciclos_calc then
+            servo_pwm_p <= '1';
         else
-            servo_pwm <= '0';
+            servo_pwm_p <= '0';
         end if;
 
 
@@ -67,10 +67,14 @@ begin
     sincrono: process(clk, reset)
     begin
 
-        if reset = '1' then
+        if reset = '0' then
             cont <= (others => '0');
-        elsif rising_edge(clk) then
+            servo_pwm <= '0';
+            ciclos_pulso <= (others => '0');
+        elsif (rising_edge(clk) and enable='1') then
             cont <= cont_p;
+            servo_pwm <= servo_pwm_p;
+            ciclos_pulso <= ciclos_pulso_p;
         end if;
 
     end process;

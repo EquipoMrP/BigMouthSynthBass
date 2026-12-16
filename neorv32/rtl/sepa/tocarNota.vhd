@@ -1,4 +1,3 @@
--- This code infers a BRAM when synthesized
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -13,7 +12,7 @@ entity tocarNota is
         reset :     in std_logic; -- INVERTEDO
         enable:     in std_logic; 
 
-        fnota:      in INTEGER;
+        fnota:      in unsigned(11 DOWNTO 0);
         buz_out:    out std_logic
     );
 end entity;
@@ -24,8 +23,8 @@ architecture rtl of tocarNota is
 
     signal cont_p, cont: unsigned(23 DOWNTO 0); --Contador suficientemente grande como para poder contener la frecuencia del reloj
     signal buz_out_p: std_logic;
-    signal vCont_p, vCont: integer :=1;
-    signal last_fNota, last_fNota_p: integer := 0;
+    signal vCont_p, vCont: unsigned(11 DOWNTO 0) := "000000000001";
+    signal last_fNota, last_fNota_p: unsigned(11 DOWNTO 0) := (others => '0');
 
 begin
 
@@ -49,7 +48,7 @@ begin
         --if(fNota /= last_fNota) then
             last_fNota_p <= fNota;
             if(fNota = 0) then
-                vCont_p <= 0; -- En caso de no desear frecuencia, no hay movimiento
+                vCont_p <= (others=>'0'); -- En caso de no desear frecuencia, no hay movimiento
             else
                 vCont_p <= fNota; -- Tam contador * diff de frecuencias = tamano de step deseado
             end if;
@@ -63,8 +62,8 @@ begin
         if(reset='0') then
             buz_out<='0';
             cont <= (others => '0');
-            vCont <= 1;
-            last_fNota <= 0;
+            vCont <= "000000000001";
+            last_fNota <= (others=>'0');
 
         elsif (rising_edge(clk) and enable='1') then
             buz_out <= buz_out_p;
