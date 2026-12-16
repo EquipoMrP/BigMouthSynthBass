@@ -63,17 +63,30 @@ entity neorv32_iCEBreaker_BoardTop_Notas is
     iCEBreakerv10_PMOD2_8_LED_up     : out std_logic;
     iCEBreakerv10_PMOD2_3_LED_down   : out std_logic;
     iCEBreakerv10_PMOD2_7_LED_center : out std_logic;
+    -- Para los sensores IR
+    iCEBreakerv10_PMOD1A_1           : in std_logic;
+    iCEBreakerv10_PMOD1A_2           : in std_logic;
+    iCEBreakerv10_PMOD1A_3           : in std_logic;
+    -- Servos
+    iCEBreakerv10_PMOD1B_1           : out std_logic;
+    iCEBreakerv10_PMOD1B_2           : out std_logic;
+    iCEBreakerv10_PMOD1B_3           : out std_logic;
+    iCEBreakerv10_PMOD1B_4           : out std_logic;
     -- BUZZER
-    iCEBreakerv10_PMOD1A_1           : out std_logic;
-    iCEBreakerv10_PMOD1A_2           : out std_logic;
-    iCEBreakerv10_PMOD1A_3           : out std_logic;
-    iCEBreakerv10_PMOD1A_4           : out std_logic
+    iCEBreakerv10_PMOD1A_7           : out std_logic;
+    iCEBreakerv10_PMOD1A_8           : out std_logic;
+    iCEBreakerv10_PMOD1A_9           : out std_logic;
+    iCEBreakerv10_PMOD1A_10          : out std_logic;
+    -- Extra LEDs
+    iCEBreakerv10_PMOD1B_7           : out std_logic;
+    iCEBreakerv10_PMOD1B_8           : out std_logic
   );
 end entity;
 
+  -- COMPONENTES
 architecture neorv32_iCEBreaker_BoardTop_Notas_rtl of neorv32_iCEBreaker_BoardTop_Notas is
   ---- COMPONENTES
-  component controlMusical is    
+  component controlMusical_buz1_servo1 is    
       generic (
           F_clk : INTEGER;
           bpm: INTEGER -- Beats por minuto. Valores no multiplos de 60 tienen error de rpecision.
@@ -83,14 +96,28 @@ architecture neorv32_iCEBreaker_BoardTop_Notas_rtl of neorv32_iCEBreaker_BoardTo
           
           reset : in std_logic;---Invertido
           enable: in std_logic; 
-          siguiente: in STD_LOGIC;
+          
+          finPartitura: out std_logic;
+          pwmNota: out std_logic;
+          pwmServo: out Std_logic
+      );
+  end component;
+
+  component controlMusical_buz2 is    
+      generic (
+          F_clk : INTEGER;
+          bpm: INTEGER -- Beats por minuto. Valores no multiplos de 60 tienen error de rpecision.
+      ); --- 9 bits por direccion
+      port (
+          clk   : in std_logic;
+          
+          reset : in std_logic;---Invertido
+          enable: in std_logic; 
           
           finPartitura: out std_logic;
           pwmNota: out std_logic
       );
   end component;
-  -- COMPONENTES
-
 
   -- -------------------------------------------------------------------------------------------
   -- Constants for microprocessor configuration
@@ -153,20 +180,35 @@ architecture neorv32_iCEBreaker_BoardTop_Notas_rtl of neorv32_iCEBreaker_BoardTo
 
 begin
 
-  noteBlock1: entity neorv32.controlMusical
+  noteBlock1: entity neorv32.controlMusical_buz1_servo1
   generic map(
       F_clk => CLOCK_FREQUENCY,
-      bpm=> 95 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
+      bpm=> 120 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
   )
   port map(
       clk => std_ulogic(iCEBreakerv10_CLK),
         
       reset => gpio_o(5),
       enable => gpio_o(6),
-      siguiente => gpio_o(7),
         
       finPartitura => gpio_i(3),
-      pwmNota => iCEBreakerv10_PMOD1A_1
+      pwmNota => iCEBreakerv10_PMOD1A_10,
+      pwmServo => iCEBreakerv10_PMOD1B_1
+  );
+  
+  noteBlock2: entity neorv32.controlMusical_buz2
+  generic map(
+      F_clk => CLOCK_FREQUENCY,
+      bpm=> 120 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
+  )
+  port map(
+      clk => std_ulogic(iCEBreakerv10_CLK),
+        
+      reset => gpio_o(5),
+      enable => gpio_o(6),
+        
+      finPartitura => open, -- Solo un fin partitura. LUEGO SE CORDINARAN
+      pwmNota => iCEBreakerv10_PMOD1A_9
   );
   
   -- -------------------------------------------------------------------------------------------
@@ -331,7 +373,6 @@ begin
   gpio_i(2) <= iCEBreakerv10_PMOD2_10_Button_3;
 
   -- Status de los botones
-  iCEBreakerv10_PMOD1A_2     <= gpio_o(5);
-  iCEBreakerv10_PMOD1A_3   <= gpio_o(6);
-  iCEBreakerv10_PMOD1A_4 <= gpio_o(7);
+  iCEBreakerv10_PMOD1B_7    <= gpio_o(5);
+  iCEBreakerv10_PMOD1B_8    <= gpio_o(6);
 end architecture;
