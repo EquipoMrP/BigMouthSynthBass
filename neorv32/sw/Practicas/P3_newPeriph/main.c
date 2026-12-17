@@ -99,11 +99,11 @@ int main() {
 
   #define  WB_ADDR_BASE  0x90000000
   #define  ADDR_SIZE  4 //Es el valor WB_ADDR_SIZE/4
-  #define  nRegistros 4
+  #define  nRegistros 5
 
 void newPeriph_demo(void) {
 
-  neorv32_gpio_port_set(0); // clear gpio output
+  neorv32_gpio_port_set(1); // Set to the start de gpio output
 
   char tecla=0;
   int regSel=0;
@@ -132,6 +132,7 @@ void newPeriph_demo(void) {
           regSel=0;
         }
         neorv32_uart0_printf("-- Ahora se accedera al registro %i --\n",regSel);
+        neorv32_gpio_port_set( (1<<(regSel+1))-1 ); // Encendemos los LED
       }
     }
 

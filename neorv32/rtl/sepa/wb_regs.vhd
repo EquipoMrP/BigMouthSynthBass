@@ -47,6 +47,7 @@ architecture wb_regs_rtl of wb_regs is
   signal reg1, p_reg1: std_ulogic_vector(31 downto 0);
   signal reg2, p_reg2: std_ulogic_vector(31 downto 0);
   signal reg3, p_reg3: std_ulogic_vector(31 downto 0);
+  signal reg4, p_reg4: std_ulogic_vector(31 downto 0);
 
 begin
 
@@ -62,15 +63,16 @@ begin
 
   -- Combinatorial process. Implement read and write Wishbone bus cycles
   -- -------------------------------------------------------------------------------------------
-  comb: process(wb_cyc_i, wb_stb_i, wb_sel_i, access_req, wb_we_i, reg0, reg1, reg2, reg3)
+  comb: process(wb_cyc_i, wb_stb_i, wb_sel_i, access_req, wb_we_i, reg0, reg1, reg2, reg3, reg4)
   begin
     -- Maintain reg values by default
     p_reg0 <= reg0;
     p_reg1 <= reg1;
     p_reg2 <= reg2;
     p_reg3 <= reg3;
-    -- Output is connected to reg3 by default (could be also set to 0x0 by default)
-    wb_dat_o <= reg3;
+    p_reg4 <= reg4;
+    -- Output is connected to reg4 by default (could be also set to 0x0 by default)
+    wb_dat_o <= reg4;
     -- Default ack is inactive
     wb_ack_o <= '0';
 
@@ -88,6 +90,8 @@ begin
             p_reg2 <= wb_dat_i;
           when 3 =>
             p_reg3 <= wb_dat_i;
+          when 4 =>
+            p_reg4 <= wb_dat_i;
           when others =>
             null;
         end case;
@@ -103,6 +107,8 @@ begin
             wb_dat_o <= reg2;
           when 3 =>
             wb_dat_o <= reg3;
+          when 4 =>
+            wb_dat_o <= reg4;
           when others =>
             null;
         end case;
@@ -123,11 +129,13 @@ begin
       reg1 <= x"DEC0DE01"; --(others => '0');
       reg2 <= x"C0FFEE02"; --(others => '0');
       reg3 <= x"BA0BAB03"; --(others => '0');
+      reg4 <= x"F0ACDC0F"; --(others => '0');
     elsif rising_edge(wb_clk_i) then
       reg0 <= p_reg0;
       reg1 <= p_reg1;
       reg2 <= p_reg2;
       reg3 <= p_reg3;
+      reg4 <= p_reg4;
     end if;
   end process;
 
