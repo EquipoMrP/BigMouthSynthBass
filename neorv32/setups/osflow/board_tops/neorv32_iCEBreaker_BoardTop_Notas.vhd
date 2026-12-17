@@ -79,7 +79,8 @@ entity neorv32_iCEBreaker_BoardTop_Notas is
     iCEBreakerv10_PMOD1A_10          : out std_logic;
     -- Extra LEDs
     iCEBreakerv10_PMOD1B_7           : out std_logic;
-    iCEBreakerv10_PMOD1B_8           : out std_logic
+    iCEBreakerv10_PMOD1B_8           : out std_logic;
+    iCEBreakerv10_PMOD1B_9           : out std_logic
   );
 end entity;
 
@@ -192,7 +193,7 @@ begin
       enable => gpio_o(6),
         
       finPartitura => gpio_i(3),
-      pwmNota => iCEBreakerv10_PMOD1A_10,
+      pwmNota => iCEBreakerv10_PMOD1A_7,
       pwmServo => iCEBreakerv10_PMOD1B_1
   );
   
@@ -208,9 +209,24 @@ begin
       enable => gpio_o(6),
         
       finPartitura => open, -- Solo un fin partitura. LUEGO SE CORDINARAN
-      pwmNota => iCEBreakerv10_PMOD1A_9
+      pwmNota => iCEBreakerv10_PMOD1A_8
   );
-  
+    
+  noteBlock3: entity neorv32.controlMusical_buz3_servo2
+  generic map(
+      F_clk => CLOCK_FREQUENCY,
+      bpm=> 120 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
+  )
+  port map(
+      clk => std_ulogic(iCEBreakerv10_CLK),
+        
+      reset => gpio_o(5),
+      enable => gpio_o(6),
+        
+      finPartitura => open, -- Solo un fin partitura. LUEGO SE CORDINARAN
+      pwmNota => iCEBreakerv10_PMOD1A_9,
+      pwmServo => iCEBreakerv10_PMOD1B_2
+  );
   -- -------------------------------------------------------------------------------------------
   -- Instance the microprocessor
   -- -------------------------------------------------------------------------------------------
@@ -367,12 +383,20 @@ begin
   iCEBreakerv10_PMOD2_8_LED_up     <= gpio_o(2);
   iCEBreakerv10_PMOD2_3_LED_down   <= gpio_o(3);
   iCEBreakerv10_PMOD2_7_LED_center <= gpio_o(4);
- 
+
+  -- Botones FPGA
   gpio_i(0) <= iCEBreakerv10_PMOD2_9_Button_1;
   gpio_i(1) <= iCEBreakerv10_PMOD2_4_Button_2;
   gpio_i(2) <= iCEBreakerv10_PMOD2_10_Button_3;
+  -- Sensor IR
+  gpio_i(4) <= iCEBreakerv10_PMOD1A_1;
+
 
   -- Status de los botones
   iCEBreakerv10_PMOD1B_7    <= gpio_o(5);
   iCEBreakerv10_PMOD1B_8    <= gpio_o(6);
+  -- Status partitura
+  iCEBreakerv10_PMOD1B_9    <= gpio_i(3);
+
+
 end architecture;

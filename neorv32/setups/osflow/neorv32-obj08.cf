@@ -1,153 +1,159 @@
 v 4
-file . "../../rtl/sepa/bloquePartitura2_buz1.vhd" "5f03793f4fa7eef022295ffe8ff56b6679d44ff2" "20261211232926.662":
-  entity bloque_partitura2_buz1 at 1( 0) + 0 on 7567;
-  architecture bloque_partitura2_buz1_arch of bloque_partitura2_buz1 at 20( 834) + 0 on 7568;
-file . "../../rtl/sepa/controlMusical.vhd" "f8e0bc76bd307fc2c7556b5c303b37420b4d1fa5" "20261211232927.514":
-  entity controlmusical at 1( 0) + 0 on 7571;
-  architecture controlmusical_rtl of controlmusical at 30( 802) + 0 on 7572;
-file . "../../rtl/sepa/leerPartitura.vhd" "e45f00676b5a7227d216cdc4d84df54ca3a11cdf" "20261211232925.631":
-  entity leerpartitura at 2( 44) + 0 on 7563;
-  architecture rtl of leerpartitura at 28( 881) + 0 on 7564;
-file . "../../rtl/sepa/bloqueMetronomo.vhd" "82602c5273904b75f3f4f8be2b752d5a67fd4f18" "20261211232925.395":
-  entity bloquemetronomo at 1( 0) + 0 on 7559;
-  architecture bloquemetronomo_rtl of bloquemetronomo at 20( 336) + 0 on 7560;
-file . "../../rtl/sepa/wb_regs.vhd" "f049a5801cab4c69b86fee1a7fc5041c4bbd194b" "20261211232925.169":
-  entity wb_regs at 8( 479) + 0 on 7557;
-  architecture wb_regs_rtl of wb_regs at 36( 1645) + 0 on 7558;
-file . "../../rtl/core/neorv32_wishbone.vhd" "1f608dd10bdaf1b5cbdedd87057a9a01fb8387a2" "20261211232924.691":
-  entity neorv32_wishbone at 43( 4142) + 0 on 7555;
-  architecture neorv32_wishbone_rtl of neorv32_wishbone at 95( 6671) + 0 on 7556;
-file . "../../rtl/core/neorv32_uart.vhd" "9ca885e01ee05f28abb0a35dc7f8a745c6024a61" "20261211232923.611":
-  entity neorv32_uart at 60( 5859) + 0 on 7551;
-  architecture neorv32_uart_rtl of neorv32_uart at 98( 7346) + 0 on 7552;
-file . "../../rtl/core/neorv32_trng.vhd" "f9c06e6e39dba068242f952e1e5fb9ba7f204d9d" "20261211232922.812":
-  entity neorv32_trng at 40( 3839) + 0 on 7545;
-  architecture neorv32_trng_rtl of neorv32_trng at 60( 4411) + 0 on 7546;
-  entity neorv32_trng_ring_osc at 297( 16926) + 0 on 7547;
-  architecture neorv32_trng_ring_osc_rtl of neorv32_trng_ring_osc at 316( 17386) + 0 on 7548;
-file . "../../rtl/core/neorv32_sysinfo.vhd" "a54b22585a39fa1bf6f7d412cc3be40e57bde1a4" "20261211232920.523":
-  entity neorv32_sysinfo at 38( 3637) + 0 on 7541;
-  architecture neorv32_sysinfo_rtl of neorv32_sysinfo at 106( 7925) + 0 on 7542;
-file . "../../rtl/core/neorv32_slink.vhd" "01983f8dcc3f1129fe586b4df9367bd5c3bb169a" "20261211232919.512":
-  entity neorv32_slink at 40( 3839) + 0 on 7537;
-  architecture neorv32_slink_rtl of neorv32_slink at 77( 5339) + 0 on 7538;
-file . "../../rtl/core/neorv32_neoled.vhd" "5e2fdd3482be9433e8bb44ef6f22f8070faa12a1" "20261211232918.471":
-  entity neorv32_neoled at 49( 4748) + 0 on 7533;
-  architecture neorv32_neoled_rtl of neorv32_neoled at 79( 5739) + 0 on 7534;
-file . "../../rtl/core/neorv32_icache.vhd" "80ecef16c1a852f9413b23b0fecd36b3272dc3c0" "20261211232917.311":
-  entity neorv32_icache at 38( 3637) + 0 on 7527;
-  architecture neorv32_icache_rtl of neorv32_icache at 77( 5514) + 0 on 7528;
-  entity neorv32_icache_memory at 377( 21937) + 0 on 7529;
-  architecture neorv32_icache_memory_rtl of neorv32_icache_memory at 411( 23469) + 0 on 7530;
-file . "../../rtl/core/neorv32_gpio.vhd" "3a891b9bad83b7ffc59c3b29d73e1baf579c4edc" "20261211232916.756":
-  entity neorv32_gpio at 37( 3536) + 0 on 7523;
-  architecture neorv32_gpio_rtl of neorv32_gpio at 60( 4227) + 0 on 7524;
-file . "../../rtl/core/neorv32_debug_dtm.vhd" "df449f98989596b6d0afb7439e361f9535cc1990" "20261211232915.797":
-  entity neorv32_debug_dtm at 38( 3637) + 0 on 7519;
-  architecture neorv32_debug_dtm_rtl of neorv32_debug_dtm at 72( 4999) + 0 on 7520;
-file . "../../rtl/core/neorv32_cpu_regfile.vhd" "866038b8f7839bba39b58c76e8b23ece0c515056" "20261211232914.745":
-  entity neorv32_cpu_regfile at 45( 4344) + 0 on 7515;
-  architecture neorv32_cpu_regfile_rtl of neorv32_cpu_regfile at 69( 5135) + 0 on 7516;
-file . "../../rtl/core/neorv32_cpu_cp_shifter.vhd" "bc8fb9234ab87102f5bd9b3ad5ff53cd6e9680c7" "20261211232913.469":
-  entity neorv32_cpu_cp_shifter at 39( 3738) + 0 on 7511;
-  architecture neorv32_cpu_cp_shifter_rtl of neorv32_cpu_cp_shifter at 65( 4655) + 0 on 7512;
-file . "../../rtl/core/neorv32_cpu_cp_fpu.vhd" "72c7c705ba46473b8369229e2e603a7bb1bcb498" "20261211232910.489":
-  entity neorv32_cpu_cp_fpu at 51( 4950) + 0 on 7503;
-  architecture neorv32_cpu_cp_fpu_rtl of neorv32_cpu_cp_fpu at 76( 5904) + 0 on 7504;
-  entity neorv32_cpu_cp_fpu_normalizer at 1204( 65185) + 0 on 7505;
-  architecture neorv32_cpu_cp_fpu_normalizer_rtl of neorv32_cpu_cp_fpu_normalizer at 1233( 66393) + 0 on 7506;
-  entity neorv32_cpu_cp_fpu_f2i at 1587( 83603) + 0 on 7507;
-  architecture neorv32_cpu_cp_fpu_f2i_rtl of neorv32_cpu_cp_fpu_f2i at 1614( 84596) + 0 on 7508;
-file . "../../rtl/core/neorv32_cpu_control.vhd" "1cdd67802e3f4078a1004361e69b2ebe48ed8d1a" "20261211232904.274":
-  entity neorv32_cpu_control at 41( 3940) + 0 on 7499;
-  architecture neorv32_cpu_control_rtl of neorv32_cpu_control at 124( 8779) + 0 on 7500;
-file . "../../rtl/core/neorv32_cpu_alu.vhd" "a8e05706dd781f10d874a94ab039ab276239f935" "20261211232902.743":
-  entity neorv32_cpu_alu at 37( 3536) + 0 on 7495;
-  architecture neorv32_cpu_cpu_rtl of neorv32_cpu_alu at 76( 5407) + 0 on 7496;
-file . "../../rtl/core/neorv32_cfs.vhd" "020ffff3b3ad1faf060d6bd658707dd265385962" "20261211232902.071":
-  entity neorv32_cfs at 39( 3738) + 0 on 7491;
-  architecture neorv32_cfs_rtl of neorv32_cfs at 73( 5097) + 0 on 7492;
-file . "../../rtl/core/neorv32_bus_keeper.vhd" "f3da33a383d81a219498740cf4d0f51c9a948fd9" "20261211232901.396":
-  entity neorv32_bus_keeper at 45( 4344) + 0 on 7487;
-  architecture neorv32_bus_keeper_rtl of neorv32_bus_keeper at 82( 5872) + 0 on 7488;
-file . "../../rtl/core/neorv32_bootloader_image.vhd" "8849032818804c55db954bbc25cb593c9ef9ab18" "20261211232900.415":
-  package neorv32_bootloader_image at 5( 182) + 0 on 7484;
-file . "devices/ice40/neorv32_imem.ice40up_spram.vhd" "963dbea890958790712374b0f0a6e3460053e5e4" "20261211232859.813":
-  architecture neorv32_imem_rtl of neorv32_imem at 38( 3637) + 0 on 7482;
-file . "../../rtl/core/neorv32_dmem.entity.vhd" "b28a991d76b2d34a4c8c58baefd445fadce516cc" "20261211232859.642":
-  entity neorv32_dmem at 35( 3334) + 0 on 7480;
-file . "../../rtl/core/neorv32_package.vhd" "73f1a2a0751825dd818f3006d4f12a857274a533" "20261211232858.245":
-  package neorv32_package at 35( 3334) + 0 on 7477 body;
-  package body neorv32_package at 2094( 136943) + 0 on 7478;
-file . "../../rtl/core/neorv32_application_image.vhd" "8fb303cf8c90ba616ebb3bc8455880b6e405cbbb" "20261211232858.978":
-  package neorv32_application_image at 5( 182) + 0 on 7479;
-file . "../../rtl/core/neorv32_imem.entity.vhd" "f2f5c6823d1b8c4a4a5554bc85c452f5187efd47" "20261211232859.716":
-  entity neorv32_imem at 38( 3637) + 0 on 7481;
-file . "devices/ice40/neorv32_dmem.ice40up_spram.vhd" "9b2bf29287c10d01e7a1d45d7bb6f599ec7eb7ff" "20261211232900.110":
-  architecture neorv32_dmem_rtl of neorv32_dmem at 38( 3637) + 0 on 7483;
-file . "../../rtl/core/neorv32_boot_rom.vhd" "48e165327f0824e644e885b8807da27b199e74bb" "20261211232901.190":
-  entity neorv32_boot_rom at 35( 3334) + 0 on 7485;
-  architecture neorv32_boot_rom_rtl of neorv32_boot_rom at 56( 3969) + 0 on 7486;
-file . "../../rtl/core/neorv32_busswitch.vhd" "cea96e3ce6f9d455db49207e496ab60876476d9f" "20261211232901.702":
-  entity neorv32_busswitch at 38( 3637) + 0 on 7489;
-  architecture neorv32_busswitch_rtl of neorv32_busswitch at 88( 6231) + 0 on 7490;
-file . "../../rtl/core/neorv32_cpu.vhd" "e276c922b822e060baac67ba7806ce20e653ecfd" "20261211232902.349":
-  entity neorv32_cpu at 53( 5152) + 0 on 7493;
-  architecture neorv32_cpu_rtl of neorv32_cpu at 134( 9930) + 0 on 7494;
-file . "../../rtl/core/neorv32_cpu_bus.vhd" "3ae30cf3fbe87edb3e3843f5ccd18929362e3752" "20261211232903.299":
-  entity neorv32_cpu_bus at 37( 3536) + 0 on 7497;
-  architecture neorv32_cpu_bus_rtl of neorv32_cpu_bus at 104( 7187) + 0 on 7498;
-file . "../../rtl/core/neorv32_cpu_cp_bitmanip.vhd" "e2c7c99ed021b595468462bda7b9de0c45fa0be4" "20261211232909.227":
-  entity neorv32_cpu_cp_bitmanip at 44( 4243) + 0 on 7501;
-  architecture neorv32_cpu_cp_bitmanip_rtl of neorv32_cpu_cp_bitmanip at 72( 5309) + 0 on 7502;
-file . "../../rtl/core/neorv32_cpu_cp_muldiv.vhd" "27e506541db84663901dd712c6e382682784aa55" "20261211232912.930":
-  entity neorv32_cpu_cp_muldiv at 42( 4041) + 0 on 7509;
-  architecture neorv32_cpu_cp_muldiv_rtl of neorv32_cpu_cp_muldiv at 69( 4992) + 0 on 7510;
-file . "../../rtl/core/neorv32_cpu_decompressor.vhd" "f3e7a676120792298fff2d08bab5d408c2827fff" "20261211232913.819":
-  entity neorv32_cpu_decompressor at 35( 3334) + 0 on 7513;
-  architecture neorv32_cpu_decompressor_rtl of neorv32_cpu_decompressor at 52( 3844) + 0 on 7514;
-file . "../../rtl/core/neorv32_debug_dm.vhd" "49698660eebd25a7f6aae0665fab8a188d8a745e" "20261211232914.997":
-  entity neorv32_debug_dm at 51( 4951) + 0 on 7517;
-  architecture neorv32_debug_dm_rtl of neorv32_debug_dm at 87( 6485) + 0 on 7518;
-file . "../../rtl/core/neorv32_fifo.vhd" "b5f8b4a40e7c6ad8490ffbd71dc8b69ca623c801" "20261211232916.320":
-  entity neorv32_fifo at 35( 3334) + 0 on 7521;
-  architecture neorv32_fifo_rtl of neorv32_fifo at 67( 4550) + 0 on 7522;
-file . "../../rtl/core/neorv32_gptmr.vhd" "6f15174f355c3b5b8517f0416ae14b83f87894a8" "20261211232916.993":
-  entity neorv32_gptmr at 40( 3839) + 0 on 7525;
-  architecture neorv32_gptmr_rtl of neorv32_gptmr at 65( 4672) + 0 on 7526;
-file . "../../rtl/core/neorv32_mtime.vhd" "12983a5eda8014a1668e99aaad9db8f4061b7247" "20261211232918.157":
-  entity neorv32_mtime at 38( 3637) + 0 on 7531;
-  architecture neorv32_mtime_rtl of neorv32_mtime at 62( 4383) + 0 on 7532;
-file . "../../rtl/core/neorv32_pwm.vhd" "adbcb292366a2abfa35a9b4ff93ae61b8c17003e" "20261211232919.034":
-  entity neorv32_pwm at 38( 3637) + 0 on 7535;
-  architecture neorv32_pwm_rtl of neorv32_pwm at 66( 4555) + 0 on 7536;
-file . "../../rtl/core/neorv32_spi.vhd" "bb81e621e8741d6c07be852fe1ba8540834d26bf" "20261211232920.087":
-  entity neorv32_spi at 39( 3738) + 0 on 7539;
-  architecture neorv32_spi_rtl of neorv32_spi at 69( 4859) + 0 on 7540;
-file . "../../rtl/core/neorv32_top.vhd" "ee104dc9da343900e6bf6a211aeff7b19a98c3ea" "20261211232921.091":
-  entity neorv32_top at 40( 3839) + 0 on 7543;
-  architecture neorv32_top_rtl of neorv32_top at 228( 16217) + 0 on 7544;
-file . "../../rtl/core/neorv32_twi.vhd" "587aabab19b9fd0a962a3c2043169cca575eacde" "20261211232923.192":
-  entity neorv32_twi at 39( 3738) + 0 on 7549;
-  architecture neorv32_twi_rtl of neorv32_twi at 67( 4688) + 0 on 7550;
-file . "../../rtl/core/neorv32_wdt.vhd" "4fd13d7d14a72a1e60f3fab480382b7c0cc1f12e" "20261211232924.357":
-  entity neorv32_wdt at 43( 4142) + 0 on 7553;
-  architecture neorv32_wdt_rtl of neorv32_wdt at 70( 5104) + 0 on 7554;
-file . "../../rtl/core/neorv32_xirq.vhd" "a860d989f8268710b8e67e84c2d990f395db7507" "20261211232927.714":
-  entity neorv32_xirq at 42( 4041) + 0 on 7573;
-  architecture neorv32_xirq_rtl of neorv32_xirq at 71( 5109) + 0 on 7574;
-file . "../../rtl/sepa/tocarNota.vhd" "e7bc397ac64fa7062424bbf4389299395094ca08" "20261211232925.505":
-  entity tocarnota at 2( 44) + 0 on 7561;
-  architecture rtl of tocarnota at 22( 397) + 0 on 7562;
-file . "../../rtl/sepa/bloquePartitura.vhd" "ce5c6f3d0a7176ed8aefa156fd162b8867958cac" "20261209191923.250":
-  entity bloque_partitura at 1( 0) + 0 on 3311;
-  architecture bloque_partitura_arch of bloque_partitura at 20( 806) + 0 on 3312;
-file . "../../rtl/sepa/bloquePartitura1.vhd" "3623e3690db51e9f51dd9a130723411e8cf2288e" "20261210165923.022":
-  entity bloque_partitura1 at 1( 0) + 0 on 3875;
-  architecture bloque_partitura1_arch of bloque_partitura1 at 20( 809) + 0 on 3876;
-file . "../../rtl/sepa/bloquePartitura1_buz1.vhd" "02ef790f1e4cb14d6daaf67f0e9cb1714ce78759" "20261211232925.890":
-  entity bloque_partitura1_buz1 at 1( 0) + 0 on 7565;
-  architecture bloque_partitura1_buz1_arch of bloque_partitura1_buz1 at 20( 819) + 0 on 7566;
-file . "../../rtl/sepa/selectorMusica.vhd" "e8263380603f1b45d773d521854004921b161806" "20261211232927.371":
-  entity selectormusica at 1( 0) + 0 on 7569;
-  architecture rtl of selectormusica at 23( 548) + 0 on 7570;
+file . "../../rtl/core/neorv32_xirq.vhd" "a860d989f8268710b8e67e84c2d990f395db7507" "20261216235001.035":
+  entity neorv32_xirq at 42( 4041) + 0 on 115;
+  architecture neorv32_xirq_rtl of neorv32_xirq at 71( 5109) + 0 on 116;
+file . "../../rtl/sepa/controlMusical_buz2.vhd" "df2c88f725af71084684235322b06a946b07f402" "20261216235000.900":
+  entity controlmusical_buz2 at 1( 0) + 0 on 111;
+  architecture controlmusical_buz2_rtl of controlmusical_buz2 at 26( 711) + 0 on 112;
+file . "../../rtl/sepa/bloquePartitura_buz3_servo2.vhd" "a6995c8f918d2d880601269e5d2427d01ba53f24" "20261216234959.913":
+  entity bloquepartitura_buz3_servo2 at 1( 0) + 0 on 107;
+  architecture bloquepartitura_buz3_servo2_arch of bloquepartitura_buz3_servo2 at 20( 833) + 0 on 108;
+file . "../../rtl/sepa/bloquePartitura_buz1_servo1.vhd" "6cc7b601b8c4d1dc7968d26daba0da3fb63cec87" "20261216234958.847":
+  entity bloque_partitura_buz1_servo1 at 1( 0) + 0 on 103;
+  architecture bloque_partitura_buz1_servo1_arch of bloque_partitura_buz1_servo1 at 20( 834) + 0 on 104;
+file . "../../rtl/sepa/tocarNota.vhd" "bcab9a67b694d04d4926698494a69c4e48d6ee7d" "20261216234958.666":
+  entity tocarnota at 1( 0) + 0 on 99;
+  architecture rtl of tocarnota at 21( 367) + 0 on 100;
+file . "../../rtl/sepa/AngServo.vhd" "fbd94d2b786f6f777da2b1d4228360bff02d9dcc" "20261216234958.568":
+  entity angservo at 2( 44) + 0 on 95;
+  architecture rtl of angservo at 22( 429) + 0 on 96;
+file . "../../rtl/sepa/wb_regs.vhd" "f049a5801cab4c69b86fee1a7fc5041c4bbd194b" "20261216234958.313":
+  entity wb_regs at 8( 479) + 0 on 91;
+  architecture wb_regs_rtl of wb_regs at 36( 1645) + 0 on 92;
+file . "../../rtl/core/neorv32_wdt.vhd" "4fd13d7d14a72a1e60f3fab480382b7c0cc1f12e" "20261216234957.754":
+  entity neorv32_wdt at 43( 4142) + 0 on 87;
+  architecture neorv32_wdt_rtl of neorv32_wdt at 70( 5104) + 0 on 88;
+file . "../../rtl/core/neorv32_twi.vhd" "587aabab19b9fd0a962a3c2043169cca575eacde" "20261216234957.012":
+  entity neorv32_twi at 39( 3738) + 0 on 83;
+  architecture neorv32_twi_rtl of neorv32_twi at 67( 4688) + 0 on 84;
+file . "../../rtl/core/neorv32_top.vhd" "ee104dc9da343900e6bf6a211aeff7b19a98c3ea" "20261216234955.894":
+  entity neorv32_top at 40( 3839) + 0 on 77;
+  architecture neorv32_top_rtl of neorv32_top at 228( 16217) + 0 on 78;
+file . "../../rtl/core/neorv32_spi.vhd" "bb81e621e8741d6c07be852fe1ba8540834d26bf" "20261216234955.212":
+  entity neorv32_spi at 39( 3738) + 0 on 73;
+  architecture neorv32_spi_rtl of neorv32_spi at 69( 4859) + 0 on 74;
+file . "../../rtl/core/neorv32_pwm.vhd" "adbcb292366a2abfa35a9b4ff93ae61b8c17003e" "20261216234954.386":
+  entity neorv32_pwm at 38( 3637) + 0 on 69;
+  architecture neorv32_pwm_rtl of neorv32_pwm at 66( 4555) + 0 on 70;
+file . "../../rtl/core/neorv32_mtime.vhd" "12983a5eda8014a1668e99aaad9db8f4061b7247" "20261216234953.729":
+  entity neorv32_mtime at 38( 3637) + 0 on 65;
+  architecture neorv32_mtime_rtl of neorv32_mtime at 62( 4383) + 0 on 66;
+file . "../../rtl/core/neorv32_gptmr.vhd" "6f15174f355c3b5b8517f0416ae14b83f87894a8" "20261216234953.152":
+  entity neorv32_gptmr at 40( 3839) + 0 on 59;
+  architecture neorv32_gptmr_rtl of neorv32_gptmr at 65( 4672) + 0 on 60;
+file . "../../rtl/core/neorv32_fifo.vhd" "b5f8b4a40e7c6ad8490ffbd71dc8b69ca623c801" "20261216234952.684":
+  entity neorv32_fifo at 35( 3334) + 0 on 55;
+  architecture neorv32_fifo_rtl of neorv32_fifo at 67( 4550) + 0 on 56;
+file . "../../rtl/core/neorv32_debug_dm.vhd" "49698660eebd25a7f6aae0665fab8a188d8a745e" "20261216234951.848":
+  entity neorv32_debug_dm at 51( 4951) + 0 on 51;
+  architecture neorv32_debug_dm_rtl of neorv32_debug_dm at 87( 6485) + 0 on 52;
+file . "../../rtl/core/neorv32_cpu_decompressor.vhd" "f3e7a676120792298fff2d08bab5d408c2827fff" "20261216234951.075":
+  entity neorv32_cpu_decompressor at 35( 3334) + 0 on 47;
+  architecture neorv32_cpu_decompressor_rtl of neorv32_cpu_decompressor at 52( 3844) + 0 on 48;
+file . "../../rtl/core/neorv32_cpu_cp_muldiv.vhd" "27e506541db84663901dd712c6e382682784aa55" "20261216234950.495":
+  entity neorv32_cpu_cp_muldiv at 42( 4041) + 0 on 43;
+  architecture neorv32_cpu_cp_muldiv_rtl of neorv32_cpu_cp_muldiv at 69( 4992) + 0 on 44;
+file . "../../rtl/core/neorv32_cpu_cp_bitmanip.vhd" "e2c7c99ed021b595468462bda7b9de0c45fa0be4" "20261216234947.702":
+  entity neorv32_cpu_cp_bitmanip at 44( 4243) + 0 on 35;
+  architecture neorv32_cpu_cp_bitmanip_rtl of neorv32_cpu_cp_bitmanip at 72( 5309) + 0 on 36;
+file . "../../rtl/core/neorv32_cpu_bus.vhd" "3ae30cf3fbe87edb3e3843f5ccd18929362e3752" "20261216234943.705":
+  entity neorv32_cpu_bus at 37( 3536) + 0 on 31;
+  architecture neorv32_cpu_bus_rtl of neorv32_cpu_bus at 104( 7187) + 0 on 32;
+file . "../../rtl/core/neorv32_cpu.vhd" "e276c922b822e060baac67ba7806ce20e653ecfd" "20261216234943.236":
+  entity neorv32_cpu at 53( 5152) + 0 on 27;
+  architecture neorv32_cpu_rtl of neorv32_cpu at 134( 9930) + 0 on 28;
+file . "../../rtl/core/neorv32_busswitch.vhd" "cea96e3ce6f9d455db49207e496ab60876476d9f" "20261216234942.904":
+  entity neorv32_busswitch at 38( 3637) + 0 on 23;
+  architecture neorv32_busswitch_rtl of neorv32_busswitch at 88( 6231) + 0 on 24;
+file . "../../rtl/core/neorv32_boot_rom.vhd" "48e165327f0824e644e885b8807da27b199e74bb" "20261216234942.649":
+  entity neorv32_boot_rom at 35( 3334) + 0 on 19;
+  architecture neorv32_boot_rom_rtl of neorv32_boot_rom at 56( 3969) + 0 on 20;
+file . "devices/ice40/neorv32_dmem.ice40up_spram.vhd" "9b2bf29287c10d01e7a1d45d7bb6f599ec7eb7ff" "20261216234941.647":
+  architecture neorv32_dmem_rtl of neorv32_dmem at 38( 3637) + 0 on 17;
+file . "../../rtl/core/neorv32_imem.entity.vhd" "f2f5c6823d1b8c4a4a5554bc85c452f5187efd47" "20261216234941.203":
+  entity neorv32_imem at 38( 3637) + 0 on 15;
+file . "../../rtl/core/neorv32_application_image.vhd" "8fb303cf8c90ba616ebb3bc8455880b6e405cbbb" "20261216234940.471":
+  package neorv32_application_image at 5( 182) + 0 on 13;
+file . "../../rtl/core/neorv32_package.vhd" "73f1a2a0751825dd818f3006d4f12a857274a533" "20261216234939.875":
+  package neorv32_package at 35( 3334) + 0 on 11 body;
+  package body neorv32_package at 2094( 136943) + 0 on 12;
+file . "../../rtl/core/neorv32_dmem.entity.vhd" "b28a991d76b2d34a4c8c58baefd445fadce516cc" "20261216234941.131":
+  entity neorv32_dmem at 35( 3334) + 0 on 14;
+file . "devices/ice40/neorv32_imem.ice40up_spram.vhd" "963dbea890958790712374b0f0a6e3460053e5e4" "20261216234941.285":
+  architecture neorv32_imem_rtl of neorv32_imem at 38( 3637) + 0 on 16;
+file . "../../rtl/core/neorv32_bootloader_image.vhd" "8849032818804c55db954bbc25cb593c9ef9ab18" "20261216234942.110":
+  package neorv32_bootloader_image at 5( 182) + 0 on 18;
+file . "../../rtl/core/neorv32_bus_keeper.vhd" "f3da33a383d81a219498740cf4d0f51c9a948fd9" "20261216234942.747":
+  entity neorv32_bus_keeper at 45( 4344) + 0 on 21;
+  architecture neorv32_bus_keeper_rtl of neorv32_bus_keeper at 82( 5872) + 0 on 22;
+file . "../../rtl/core/neorv32_cfs.vhd" "020ffff3b3ad1faf060d6bd658707dd265385962" "20261216234943.102":
+  entity neorv32_cfs at 39( 3738) + 0 on 25;
+  architecture neorv32_cfs_rtl of neorv32_cfs at 73( 5097) + 0 on 26;
+file . "../../rtl/core/neorv32_cpu_alu.vhd" "a8e05706dd781f10d874a94ab039ab276239f935" "20261216234943.430":
+  entity neorv32_cpu_alu at 37( 3536) + 0 on 29;
+  architecture neorv32_cpu_cpu_rtl of neorv32_cpu_alu at 76( 5407) + 0 on 30;
+file . "../../rtl/core/neorv32_cpu_control.vhd" "1cdd67802e3f4078a1004361e69b2ebe48ed8d1a" "20261216234944.279":
+  entity neorv32_cpu_control at 41( 3940) + 0 on 33;
+  architecture neorv32_cpu_control_rtl of neorv32_cpu_control at 124( 8779) + 0 on 34;
+file . "../../rtl/core/neorv32_cpu_cp_fpu.vhd" "72c7c705ba46473b8369229e2e603a7bb1bcb498" "20261216234948.796":
+  entity neorv32_cpu_cp_fpu at 51( 4950) + 0 on 37;
+  architecture neorv32_cpu_cp_fpu_rtl of neorv32_cpu_cp_fpu at 76( 5904) + 0 on 38;
+  entity neorv32_cpu_cp_fpu_normalizer at 1204( 65185) + 0 on 39;
+  architecture neorv32_cpu_cp_fpu_normalizer_rtl of neorv32_cpu_cp_fpu_normalizer at 1233( 66393) + 0 on 40;
+  entity neorv32_cpu_cp_fpu_f2i at 1587( 83603) + 0 on 41;
+  architecture neorv32_cpu_cp_fpu_f2i_rtl of neorv32_cpu_cp_fpu_f2i at 1614( 84596) + 0 on 42;
+file . "../../rtl/core/neorv32_cpu_cp_shifter.vhd" "bc8fb9234ab87102f5bd9b3ad5ff53cd6e9680c7" "20261216234950.840":
+  entity neorv32_cpu_cp_shifter at 39( 3738) + 0 on 45;
+  architecture neorv32_cpu_cp_shifter_rtl of neorv32_cpu_cp_shifter at 65( 4655) + 0 on 46;
+file . "../../rtl/core/neorv32_cpu_regfile.vhd" "866038b8f7839bba39b58c76e8b23ece0c515056" "20261216234951.665":
+  entity neorv32_cpu_regfile at 45( 4344) + 0 on 49;
+  architecture neorv32_cpu_regfile_rtl of neorv32_cpu_regfile at 69( 5135) + 0 on 50;
+file . "../../rtl/core/neorv32_debug_dtm.vhd" "df449f98989596b6d0afb7439e361f9535cc1990" "20261216234952.338":
+  entity neorv32_debug_dtm at 38( 3637) + 0 on 53;
+  architecture neorv32_debug_dtm_rtl of neorv32_debug_dtm at 72( 4999) + 0 on 54;
+file . "../../rtl/core/neorv32_gpio.vhd" "3a891b9bad83b7ffc59c3b29d73e1baf579c4edc" "20261216234952.983":
+  entity neorv32_gpio at 37( 3536) + 0 on 57;
+  architecture neorv32_gpio_rtl of neorv32_gpio at 60( 4227) + 0 on 58;
+file . "../../rtl/core/neorv32_icache.vhd" "80ecef16c1a852f9413b23b0fecd36b3272dc3c0" "20261216234953.293":
+  entity neorv32_icache at 38( 3637) + 0 on 61;
+  architecture neorv32_icache_rtl of neorv32_icache at 77( 5514) + 0 on 62;
+  entity neorv32_icache_memory at 377( 21937) + 0 on 63;
+  architecture neorv32_icache_memory_rtl of neorv32_icache_memory at 411( 23469) + 0 on 64;
+file . "../../rtl/core/neorv32_neoled.vhd" "5e2fdd3482be9433e8bb44ef6f22f8070faa12a1" "20261216234954.004":
+  entity neorv32_neoled at 49( 4748) + 0 on 67;
+  architecture neorv32_neoled_rtl of neorv32_neoled at 79( 5739) + 0 on 68;
+file . "../../rtl/core/neorv32_slink.vhd" "01983f8dcc3f1129fe586b4df9367bd5c3bb169a" "20261216234954.765":
+  entity neorv32_slink at 40( 3839) + 0 on 71;
+  architecture neorv32_slink_rtl of neorv32_slink at 77( 5339) + 0 on 72;
+file . "../../rtl/core/neorv32_sysinfo.vhd" "a54b22585a39fa1bf6f7d412cc3be40e57bde1a4" "20261216234955.500":
+  entity neorv32_sysinfo at 38( 3637) + 0 on 75;
+  architecture neorv32_sysinfo_rtl of neorv32_sysinfo at 106( 7925) + 0 on 76;
+file . "../../rtl/core/neorv32_trng.vhd" "f9c06e6e39dba068242f952e1e5fb9ba7f204d9d" "20261216234956.835":
+  entity neorv32_trng at 40( 3839) + 0 on 79;
+  architecture neorv32_trng_rtl of neorv32_trng at 60( 4411) + 0 on 80;
+  entity neorv32_trng_ring_osc at 297( 16926) + 0 on 81;
+  architecture neorv32_trng_ring_osc_rtl of neorv32_trng_ring_osc at 316( 17386) + 0 on 82;
+file . "../../rtl/core/neorv32_uart.vhd" "9ca885e01ee05f28abb0a35dc7f8a745c6024a61" "20261216234957.272":
+  entity neorv32_uart at 60( 5859) + 0 on 85;
+  architecture neorv32_uart_rtl of neorv32_uart at 98( 7346) + 0 on 86;
+file . "../../rtl/core/neorv32_wishbone.vhd" "1f608dd10bdaf1b5cbdedd87057a9a01fb8387a2" "20261216234957.958":
+  entity neorv32_wishbone at 43( 4142) + 0 on 89;
+  architecture neorv32_wishbone_rtl of neorv32_wishbone at 95( 6671) + 0 on 90;
+file . "../../rtl/sepa/interpreteServo.vhd" "7a948ba3e42fdd42227d487b1b1e8ec007927b1c" "20261216234958.478":
+  entity interpreteservo at 1( 0) + 0 on 93;
+  architecture interpreteservo_rtl of interpreteservo at 26( 836) + 0 on 94;
+file . "../../rtl/sepa/bloqueMetronomo.vhd" "90ad6b20050568ec5b4d7497b53da97f55e4a2eb" "20261216234958.622":
+  entity bloquemetronomo at 1( 0) + 0 on 97;
+  architecture bloquemetronomo_rtl of bloquemetronomo at 20( 336) + 0 on 98;
+file . "../../rtl/sepa/leerPartitura.vhd" "adc85068fbdcc0d87dafccdea6c8a8a73064d0f1" "20261216234958.706":
+  entity leerpartitura at 1( 0) + 0 on 101;
+  architecture rtl of leerpartitura at 27( 724) + 0 on 102;
+file . "../../rtl/sepa/bloquePartitura_buz2.vhd" "dcf5de751a019d5e3a5b9182caf1c332dc3e03c0" "20261216234959.313":
+  entity bloque_partitura_buz2 at 1( 0) + 0 on 105;
+  architecture bloque_partitura_buz2_arch of bloque_partitura_buz2 at 20( 819) + 0 on 106;
+file . "../../rtl/sepa/controlMusical_buz1_servo1.vhd" "63ba7d71ed4f28b7853f9d21b3e80423b8cc771c" "20261216235000.786":
+  entity controlmusical_buz1_servo1 at 1( 0) + 0 on 109;
+  architecture controlmusical_buz1_servo1_rtl of controlmusical_buz1_servo1 at 27( 749) + 0 on 110;
+file . "../../rtl/sepa/controlMusical_buz3_servo2.vhd" "8282e328e90778c44963887c29a0500b40441e23" "20261216235000.960":
+  entity controlmusical_buz3_servo2 at 1( 0) + 0 on 113;
+  architecture controlmusical_buz3_servo2_rtl of controlmusical_buz3_servo2 at 27( 749) + 0 on 114;

@@ -668,7 +668,8 @@ architecture bloque_partitura_buz1_servo1_arch of bloque_partitura_buz1_servo1  
                             "0000000000011000",
                             "0000000000001000",
                             -- FIN DE LA CANCION
-                            others=>("0000000000000110"));
+                            "1000000000001000", -- Reinicio buzzer
+                            others=>("0000000000000110")); -- Caracter terminador
 begin
 
   -- When synthesizing this process, the synthesizer infers a BRAM (Comentario leftover de lo que paso el profesor)
