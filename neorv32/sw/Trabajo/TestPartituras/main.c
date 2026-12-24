@@ -107,7 +107,6 @@ void tocarNota_demo(void) {
   char hasFinished=0;
   char butPressed=0;
 
-  char siguiente=0;
   while(1){
     neorv32_cpu_delay_ms(20); //Maquina sincrona de 20ms, evitandonos los problemas de debouncing
 
@@ -140,31 +139,12 @@ void tocarNota_demo(void) {
       neorv32_gpio_pin_set(5);
     }
 
-    //Boton de siguiente
-    if(neorv32_gpio_pin_get(2)){
-      neorv32_gpio_pin_clr(5); //Importante aplicar reset al cambiar de cancion!
-      play=0;
-      siguiente=1; 
-    } else {
-      neorv32_gpio_pin_set(5);
-      siguiente=0; 
-    }
-
-
     //Actualizamos enable segun debamos
     if(play){
       neorv32_gpio_pin_set(6);
     } else {
       neorv32_gpio_pin_clr(6);
     }
-
-    //Actualizamos siguiente segun debamos
-    if(siguiente){
-      neorv32_gpio_pin_set(7);
-    } else {
-      neorv32_gpio_pin_clr(7);
-    }
-    
 
   }  
 

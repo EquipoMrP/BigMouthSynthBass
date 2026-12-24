@@ -45,13 +45,17 @@ NEORV32_CORE_SRC := \
   $(RTL_CORE_SRC)/neorv32_wdt.vhd \
   $(RTL_CORE_SRC)/neorv32_wishbone.vhd \
   $(RTL_CORE_SEPA)/wb_regs.vhd \
+  $(RTL_CORE_SEPA)/interpreteServo.vhd \
+  $(RTL_CORE_SEPA)/AngServo.vhd \
   $(RTL_CORE_SEPA)/bloqueMetronomo.vhd \
   $(RTL_CORE_SEPA)/tocarNota.vhd \
   $(RTL_CORE_SEPA)/leerPartitura.vhd \
-  $(RTL_CORE_SEPA)/bloquePartitura1_buz1.vhd \
-  $(RTL_CORE_SEPA)/bloquePartitura2_buz1.vhd \
-  $(RTL_CORE_SEPA)/selectorMusica.vhd \
-  $(RTL_CORE_SEPA)/controlMusical.vhd \
+  $(RTL_CORE_SEPA)/bloquePartitura_buz1_servo1.vhd \
+  $(RTL_CORE_SEPA)/bloquePartitura_buz2.vhd \
+  $(RTL_CORE_SEPA)/bloquePartitura_buz3_servo2.vhd \
+  $(RTL_CORE_SEPA)/controlMusical_buz1_servo1.vhd \
+  $(RTL_CORE_SEPA)/controlMusical_buz2.vhd \
+  $(RTL_CORE_SEPA)/controlMusical_buz3_servo2.vhd \
   $(RTL_CORE_SRC)/neorv32_xirq.vhd
 
 # Before including this partial makefile, NEORV32_MEM_SRC needs to be set

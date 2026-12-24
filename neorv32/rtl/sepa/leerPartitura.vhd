@@ -1,12 +1,11 @@
--- This code infers a BRAM when synthesized
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity leerPartitura is
     generic (
-        DATA_WIDTH : integer := 12 ;   --- 512 direcciones de memoria dispobibles, es decir, partituras de hasta 512 notas
-        ADDR_WIDTH : integer := 10     --- 12 bits por direccion
+        DATA_WIDTH : integer ;
+        ADDR_WIDTH : integer 
         ); 
     
     port (
@@ -21,39 +20,52 @@ entity leerPartitura is
         -- Metronomo
         tickMetronomo: in STD_LOGIC;
         -- Salida
-        fNota: out INTEGER
+        fNota: out unsigned(11 DOWNTO 0)
     );
 end entity;
 
 architecture rtl of leerPartitura is
 
-    signal cont, cont_p: UNSIGNED(25 DOWNTO 0); --Necesitamos que pueda almacenar hasta 4*F_clk, es decir 4s
-    signal fNota_p: INTEGER;
+    signal cont, cont_p: UNSIGNED(7 DOWNTO 0); --Necesitamos que pueda almacenar hasta redonda con punto, por tanto basta con 7 bits
+    signal fNota_p: unsigned(11 DOWNTO 0);
     signal durNota, durNota_p: UNSIGNED(7 DOWNTO 0) := "00000001"; -- Duracion de la nota para que cont pueda orientarse
     signal addr_i_p: unsigned(ADDR_WIDTH-1 downto 0);
     signal finPartitura_p,finPartitura_p2: STD_LOGIC;
 
-    type lut_notas is array (0 TO 71) of integer;
-    constant tabla_FNota: lut_notas := (
-        -- Octava 0: Silencio, Do, Re, Mi, Fa, Sol, La, Si
-        0, 16, 18, 21, 22, 25, 28, 31,
-        -- Octava 1: Silencio, Do, Re, Mi, Fa, Sol, La, Si
-        0, 33, 37, 41, 44, 49, 55, 62,
-        -- Octava 2: Silencio, Do, Re, Mi, Fa, Sol, La, Si
-        0, 65, 73, 82, 87, 98, 110, 123,
-        -- Octava 3: Silencio, Do, Re, Mi, Fa, Sol, La, Si
-        0, 131, 147, 165, 175, 196, 220, 247,
-        -- Octava 4: Silencio, Do, Re, Mi, Fa, Sol, La, Si -- "LA" DE ESTA ESCALA ES EL ORIGEN DE REFERENCIA
-        0, 262, 294, 330, 349, 392, 440, 494,
-        -- Octava 5: Silencio, Do, Re, Mi, Fa, Sol, La, Si
-        0, 523, 587, 659, 698, 784, 880, 988,
-        -- Octava 6: Silencio, Do, Re, Mi, Fa, Sol, La, Si
-        0, 1047, 1175, 1319, 1397, 1568, 1760, 1976,
-        -- Octava 7: Silencio, Do, Re, Mi, Fa, Sol, La, Si
-        0, 2093, 2349, 2637, 2794, 3136, 3520, 3951,
-        -- Octava 8: Silencio, Do, Re, Mi, Fa, Sol, La, Si
-        0, 4186, 4699, 5274, 5588, 6272, 7040, 7902
-    );
+    function calculoDeFrecuencia(data: std_logic_vector(7 DOWNTO 0)) return unsigned is
+        -- Argumentos: 3 primeros bit = octava, 3 siguientes = nota, 2 penultimos bits = "sharp" o "flat"
+        -- Devuelve: Frecuencia de la nota    
+            
+        -- Variables
+        variable fNota_aux, fSalida, vAux : unsigned(11 DOWNTO 0);
+    begin
+        -- 1. Sacamos la nota segun la octava maxima
+        case (data(4 DOWNTO 2)) is
+            when "001" => vAux := to_unsigned(2093,vAux'length); --Do
+            when "010" => vAux := to_unsigned(2349,vAux'length); --Re
+            when "011" => vAux := to_unsigned(2637,vAux'length); --Mi
+            when "100" => vAux := to_unsigned(2794,vAux'length); --Fa
+            when "101" => vAux := to_unsigned(3136,vAux'length); --Sol
+            when "110" => vAux := to_unsigned(3520,vAux'length); --La
+            when "111" => vAux := to_unsigned(3951,vAux'length); --Si
+            when others => vAux := (others => '0'); -- Silencio
+        end case;
+
+        -- 2. Dividimos para llegar a la octava correcta (Errores de precision que se tienen que tanquear ya que no da la memoria de otra forma)
+        fNota_aux := SHIFT_RIGHT(vAux,to_integer(unsigned(not(data(7 DOWNTO 5))))); -- El not invierte el valor, por tanto octava max pasa a ser 000, y octava min pasa a ser 111, se le da la vuelta a todo, se invierte haha
+
+        -- 3. Sharps y flats
+        if(data(1 DOWNTO 0) = "01") then -- Flat
+            fSalida := fNota_aux - shift_right(fNota_aux,4);
+        elsif (data(1 DOWNTO 0) = "10") then -- Sharp
+            fSalida := fNota_aux + shift_right(fNota_aux,4);
+        else -- Sin bemol
+            fSalida := fNota_aux;
+        end if;
+    
+        return fSalida;
+
+    end calculoDeFrecuencia;
 
 begin
 
@@ -89,38 +101,34 @@ begin
         -- Interpretar data_o -> Duracion de la nota (en numero de ticks del metronomo, que va de garrapatea en garrapatea)
             -- Terceros tres bits = Duracion. Ordenado tal que {0...7}={Garrapatea, Semifusa, Fusa, Semicorchea, Corchea, Negra, Blanca, Redonda}
             -- Ultimo bit = Modificador de *1.5 pulsos
-        if(data_o(5 DOWNTO 3)="000") then -- En caso de garrapaeta el punto cuenta como un +1 debido a que el metronomo no va mas rapido
-            if (data_o(0)='0') then
-                durNota_p <= "00000001";
-            else -- Punto
-                durNota_p <= "00000010"; -- 2 pulsos
-            end if;
-        else -- En el resto de casos,  2^valor, 0->1 tick, 1->2 tick ... 8->128 ticks = 128 garrapateas = 4 beats = 1 blanca
-            if(data_o(0)='0') then
-                durNota_p <= SHIFT_LEFT("00000001",to_integer(unsigned(data_o(5 DOWNTO 3))));
-            else --Punto
-                durNota_p <= SHIFT_LEFT("00000001",to_integer(unsigned(data_o(5 DOWNTO 3)))) +  SHIFT_LEFT("00000001",to_integer(unsigned(data_o(5 DOWNTO 3)))-1);
-            end if;
-        end if;
+        case data_o(5 DOWNTO 3) & data_o(0) is
+            when "0000" => durNota_p <= "00000001"; -- Garrapatea (1 tick = 1/32 beat)
+            when "0001" => durNota_p <= "00000010"; -- Garrapatea con punto (2 tick por redondeo)
+            when "0010" => durNota_p <= "00000010"; -- Semifusa (2 tick = 1/16 beat)
+            when "0011" => durNota_p <= "00000011"; -- Semifusa con punto (3 tick)
+            when "0100" => durNota_p <= "00000100"; -- Fusa (4 tick = 1/8 beat)
+            when "0101" => durNota_p <= "00000110"; -- Fusa con punto (6 tick)
+            when "0110" => durNota_p <= "00001000"; -- Semicorchea (8 tick = 1/4 beat)
+            when "0111" => durNota_p <= "00001100"; -- Semicorchea con punto (12 tick)
+            when "1000" => durNota_p <= "00010000"; -- Corchea  (16 tick = 1/2 beat)
+            when "1001" => durNota_p <= "00011000"; -- Corchea con punto (24 tick)
+            when "1010" => durNota_p <= "00100000"; -- Negra (32 tick = 1 beat)
+            when "1011" => durNota_p <= "00110000"; -- Negra con punto (48 tick)
+            when "1100" => durNota_p <= "01000000"; -- Blanca (64 tick = 2 beat)
+            when "1101" => durNota_p <= "01100000"; -- Blanca con punto (96 tick)
+            when "1110" => durNota_p <= "10000000"; -- Redonda (128 tick = 4 beat)
+            when others => durNota_p <= "11000000"; -- Redonda con punto (192 tick)
+        end case;
 
-        -- Interpretar data_o -> Frecuencia de la nota
+        -- Interpretar data_o -> Frecuencia de la nota. Por reducir numero de celdas logicas ocupadas he probado hacerlo como funcion
             -- Primeros tres bits = octava
             -- Segundos tres bits = nota
             -- Penultimos 2 bits = Bemol sharp of flat
-        if(data_o(2 DOWNTO 1) = "01") then --- Flat
-            fNota_p <= (tabla_FNota(to_integer(unsigned(data_o(11 DOWNTO 6)))) + tabla_FNota(to_integer(unsigned(data_o(11 DOWNTO 6)))-1))/2;
-
-        elsif (data_o(2 DOWNTO 1) = "10") then -- Sharp
-            fNota_p <= (tabla_FNota(to_integer(unsigned(data_o(11 DOWNTO 6)))) + tabla_FNota(to_integer(unsigned(data_o(11 DOWNTO 6)))+1))/2;
-            
-        else -- Sin bemol
-            fNota_p <= tabla_FNota(to_integer(unsigned(data_o(11 DOWNTO 6))));
-
-        end if;
+            fNota_p <= calculoDeFrecuencia((data_o(11 DOWNTO 6)) & data_o(2 DOWNTO 1));
 
         -- Finalmente, si llega el "caracter terminado", data_o="000000000110", se da por finalizada la melodia
             -- Se sigue buscando reproducir la partitura, por si acaso. Es el micro quien controla
-        if (data_o = "000000000110") then
+        if (data_o(11 DOWNTO 0) = "000000000110") then
             finPartitura_p<='1';
         else 
             finPartitura_p <= finPartitura;
@@ -132,7 +140,7 @@ begin
     sincrono: process(clk, reset)
     begin
         if(reset='0') then
-            fNota <= 0;
+            fNota <= (others => '0') ;
             durNota <= "00000001";
             finPartitura <= '0';
 
@@ -155,4 +163,7 @@ begin
         end if;
     end process;
 
+
+
 end architecture;
+

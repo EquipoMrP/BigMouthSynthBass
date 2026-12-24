@@ -19,9 +19,9 @@ end entity;
 
 architecture bloqueMetronomo_rtl of bloqueMetronomo is
 
-    signal cont, cont_p: UNSIGNED(30 downto 0);
+    signal cont, cont_p: UNSIGNED(26 downto 0);
     signal beat_p: STD_LOGIC;
-    constant bps: integer:= bpm*100/60; -- Multiplicamos por 100 para poder tener decimales
+    constant bps: integer:= bpm*10/60; -- Multiplicamos por 100 para poder tener decimales
 
 begin
 
@@ -29,13 +29,13 @@ begin
     begin
         -- Para evitar latches
 
-        if(cont < F_clk*100) then
+        if(cont < F_clk*10) then
             cont_p <= cont+ bps*32; -- 32 garrapateas en un beat
         else
-            cont_p <= cont - (F_clk*100); -- Pa porsi se pasa un pulso
+            cont_p <= cont - (F_clk*10); -- Pa porsi se pasa un pulso
         end if;
 
-        if(cont < F_clk*100/2) then
+        if(cont < F_clk*10/2) then
             beat_p <= '1';
         else 
             beat_p <= '0';
