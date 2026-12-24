@@ -108,6 +108,7 @@ void newPeriph_demo(void) {
   char tecla=0;
   int regSel=0;
   int salida=0;
+  char i=0; //Para contadores
 
   while(1){
     
@@ -133,6 +134,19 @@ void newPeriph_demo(void) {
         }
         neorv32_uart0_printf("-- Ahora se accedera al registro %i --\n",regSel);
         neorv32_gpio_port_set( (1<<(regSel+1))-1 ); // Encendemos los LED
+      }
+
+      // Si se recibe A, dumpeo de registro
+      if(tecla=='A'){
+        neorv32_uart0_printf("Letra A: REGISTER DUMP -----\n",regSel);
+
+        for(i=0; i<nRegistros; i++){
+        neorv32_uart0_printf("Registro %i tiene...",regSel);
+        salida = neorv32_cpu_load_unsigned_word( (WB_ADDR_BASE+(regSel*ADDR_SIZE)) ) ;
+        neorv32_uart0_printf(" el valor %i almacenado\n",salida);
+        }
+
+        neorv32_uart0_printf("-----------------------------\n",regSel);
       }
     }
 
