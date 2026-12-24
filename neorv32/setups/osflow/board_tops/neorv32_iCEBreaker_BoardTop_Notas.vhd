@@ -184,7 +184,7 @@ begin
   noteBlock1: entity neorv32.controlMusical_buz1_servo1
   generic map(
       F_clk => CLOCK_FREQUENCY,
-      bpm=> 120 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
+      bpm=> 145 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
   )
   port map(
       clk => std_ulogic(iCEBreakerv10_CLK),
@@ -200,7 +200,7 @@ begin
   noteBlock2: entity neorv32.controlMusical_buz2
   generic map(
       F_clk => CLOCK_FREQUENCY,
-      bpm=> 120 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
+      bpm=> 145 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
   )
   port map(
       clk => std_ulogic(iCEBreakerv10_CLK),
@@ -215,7 +215,7 @@ begin
   noteBlock3: entity neorv32.controlMusical_buz3_servo2
   generic map(
       F_clk => CLOCK_FREQUENCY,
-      bpm=> 120 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
+      bpm=> 145 -- Beats por minuto. Valores no multiplos de 60 tienen error de precision
   )
   port map(
       clk => std_ulogic(iCEBreakerv10_CLK),

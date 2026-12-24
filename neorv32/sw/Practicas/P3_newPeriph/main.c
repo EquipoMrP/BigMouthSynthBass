@@ -136,18 +136,49 @@ void newPeriph_demo(void) {
         neorv32_gpio_port_set( (1<<(regSel+1))-1 ); // Encendemos los LED
       }
 
+            //Si recibimos D seleccionamos el anterior registro (y volvemos alante)
+      if(tecla=='D'){
+        regSel--;
+        if(regSel<0){
+          regSel=nRegistros-1;
+        }
+        neorv32_uart0_printf("-- Ahora se accedera al registro %i --\n",regSel);
+        neorv32_gpio_port_set( (1<<(regSel+1))-1 ); // Encendemos los LED
+      }
+
       // Si se recibe A, dumpeo de registro
       if(tecla=='A'){
-        neorv32_uart0_printf("Letra A: REGISTER DUMP -----\n",regSel);
+        neorv32_uart0_printf("Letra A: REGISTER DUMP -----\n");
 
         for(i=0; i<nRegistros; i++){
-        neorv32_uart0_printf("Registro %i tiene...",regSel);
-        salida = neorv32_cpu_load_unsigned_word( (WB_ADDR_BASE+(regSel*ADDR_SIZE)) ) ;
+        neorv32_uart0_printf("Registro %i tiene...",i);
+        salida = neorv32_cpu_load_unsigned_word( (WB_ADDR_BASE+(i*ADDR_SIZE)) ) ;
         neorv32_uart0_printf(" el valor %i almacenado\n",salida);
         }
 
         neorv32_uart0_printf("-----------------------------\n",regSel);
       }
+
+        // Si se recibe C, limpieza
+      if(tecla=='C'){
+        neorv32_uart0_printf("Letra C: -- Todos los registros a 0 --\n");
+
+        for(i=0; i<nRegistros; i++){
+          neorv32_cpu_store_unsigned_word( (WB_ADDR_BASE+(i*ADDR_SIZE)) ,(uint8_t)(0));
+        }
+
+      }
+        // Si se recibe B, +1 en el valor alacenado
+      if(tecla=='B'){
+        salida = neorv32_cpu_load_unsigned_word( (WB_ADDR_BASE+(regSel*ADDR_SIZE)) ) ;
+        neorv32_uart0_printf("Registro %i, con valor %i, +1 ---> ",regSel);
+        neorv32_cpu_store_unsigned_word( (WB_ADDR_BASE+(regSel*ADDR_SIZE)) ,(uint8_t)(salida+1));
+        neorv32_uart0_printf("%i almacenado\n",salida+1);
+
+      }
+    
+
+
     }
 
 
